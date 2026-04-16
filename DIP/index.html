@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="screen active">
+        <h1>🎮 Mini Game Hub</h1>
+        <p>Mainkan 3 game seru dan kumpulkan skor tertinggimu!</p>
+        <input type="text" id="player-name" placeholder="Masukkan Nama Kamu..." autocomplete="off">
+        <button class="btn" onclick="startGame()">Mulai Bermain</button>
+        <button class="btn btn-secondary" onclick="showScreen('leaderboard-screen'); renderLeaderboard();">Lihat Leaderboard</button>
+    </div>
+
+    <!-- MENU SCREEN -->
+    <div id="menu-screen" class="screen">
+        <div class="header-info">
+            <span id="display-name">Player</span>
+            <span class="score-display">Skor: <span id="display-score">0</span> 🌟</span>
+        </div>
+        <h2>Pilih Game</h2>
+        <div class="game-grid">
+            <div class="game-card" onclick="openGame('gambar')">
+                <i>🔍</i>
+                <h3>Tebak Gambar</h3>
+                <p>Tebak gambar yang di-blur!</p>
+            </div>
+            <div class="game-card" onclick="openGame('hitung')">
+                <i>⏱️</i>
+                <h3>Berhitung Cepat</h3>
+                <p>Tes kecepatan berhitungmu!</p>
+            </div>
+            <div class="game-card" onclick="openGame('negara')">
+                <i>🌍</i>
+                <h3>Tebak Negara</h3>
+                <p>Tebak negara dari bendera!</p>
+            </div>
+        </div>
+        <button class="btn btn-danger" style="margin-top: 20px;" onclick="logout()">Ganti Pemain</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="screen">
+        <div class="header-info">
+            <span id="game-title">Nama Game</span>
+            <span class="score-display">Skor: <span id="game-score">0</span> 🌟</span>
+        </div>
+        
+        <div id="timer-container" style="display: none;">
+            <div class="timer-bar">
+                <div class="timer-progress" id="timer-progress"></div>
+            </div>
+        </div>
+
+        <div class="question-container" id="question-text">
+            Pertanyaan dimuat disini...
+        </div>
+
+        <div class="options-grid" id="options-grid">
+            <!-- Buttons dynamically generated -->
+        </div>
+
+        <button class="btn btn-secondary" style="margin-top: 30px;" onclick="exitGame()">Kembali ke Menu</button>
+    </div>
+
+    <!-- LEADERBOARD SCREEN -->
+    <div id="leaderboard-screen" class="screen">
+        <h2>🏆 Leaderboard Top 3</h2>
+        <ul class="leaderboard-list" id="leaderboard-list">
+            <!-- Leaderboard items injected here -->
+        </ul>
+        <button class="btn btn-secondary" onclick="showHomeOrMenu()">Kembali</button>
+        <button class="btn btn-danger" onclick="resetLeaderboard()">Reset Skor</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
